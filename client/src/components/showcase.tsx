@@ -26,7 +26,7 @@ export function Showcase() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   return (
-    <section className="py-24 lg:py-40 bg-black relative overflow-hidden">
+    <section className="py-24 lg:py-40 bg-black relative overflow-hidden bg-gradient-to-b from-indigo-950/5 via-black to-black">
       {/* Subtle background gradient */}
       <div className="absolute inset-0 bg-gradient-to-b from-indigo-950/5 via-transparent to-transparent pointer-events-none" />
       

@@ -22,7 +22,6 @@ const itemVariants = {
     filter: "blur(0px)",
     transition: {
       duration: 1,
-      ease: "easeOut",
     },
   },
 };

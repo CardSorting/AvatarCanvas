@@ -4,32 +4,52 @@ import { Button } from "@/components/ui/button";
 
 export function FinalCTA() {
   return (
-    <section className="py-32 bg-black relative overflow-hidden flex items-center justify-center">
-      {/* Animated background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-t from-indigo-900/20 via-black to-black" />
+    <section className="py-32 lg:py-48 bg-black relative overflow-hidden flex items-center justify-center">
+      {/* Animated gradient background with pulse */}
+      <div className="absolute inset-0 bg-gradient-to-t from-primary/20 via-black to-black" />
       
-      {/* Floating orbs */}
+      {/* Multiple animated orbs for depth */}
       <motion.div
         animate={{
-          scale: [1, 1.2, 1],
-          opacity: [0.3, 0.5, 0.3],
+          scale: [1, 1.3, 1],
+          opacity: [0.2, 0.5, 0.2],
+          y: [0, 50, 0]
         }}
-        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-r from-indigo-600/20 to-purple-600/20 rounded-full blur-[120px] pointer-events-none"
+        transition={{ duration: 8, repeat: Infinity }}
+        className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-gradient-to-r from-primary/30 to-purple-600/20 rounded-full blur-[120px] pointer-events-none"
+      />
+      <motion.div
+        animate={{
+          scale: [1.3, 1, 1.3],
+          opacity: [0.2, 0.4, 0.2],
+          y: [50, 0, 50]
+        }}
+        transition={{ duration: 10, repeat: Infinity }}
+        className="absolute bottom-1/4 right-1/4 w-[600px] h-[600px] bg-gradient-to-l from-cyan-600/20 to-blue-900/30 rounded-full blur-[140px] pointer-events-none"
       />
 
-      <div className="container px-4 md:px-6 relative z-10 text-center">
+      <div className="container px-4 md:px-6 relative z-10 text-center max-w-4xl">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, y: 60, scale: 0.9 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          transition={{ duration: 1, type: "spring", bounce: 0.3 }}
         >
-          <h2 className="text-5xl md:text-7xl font-serif font-bold text-white mb-6 tracking-tight">
-            Ready to Reimagine Yourself?
+          <motion.div 
+            className="mb-8 inline-block"
+            animate={{ y: [0, -5, 0] }}
+            transition={{ duration: 3, repeat: Infinity }}
+          >
+            <span className="inline-block px-4 py-2 rounded-full bg-primary/10 border border-primary/30 text-sm font-bold text-primary uppercase tracking-widest">
+              Final Step
+            </span>
+          </motion.div>
+          
+          <h2 className="text-6xl md:text-8xl lg:text-[5rem] font-bold text-white mb-6 tracking-tighter leading-[1.1]">
+            Ready to <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-purple-400 to-cyan-400">Reimagine</span> Yourself?
           </h2>
-          <p className="text-xl text-gray-400 mb-12 max-w-2xl mx-auto font-light leading-relaxed">
-            Bring your selfie to life—instantly, beautifully, and uniquely.
+          <p className="text-xl md:text-2xl text-gray-300 mb-12 max-w-3xl mx-auto font-light leading-relaxed">
+            Bring your selfie to life—instantly, beautifully, and uniquely. Join thousands discovering their artistic potential.
           </p>
           
           <motion.div
