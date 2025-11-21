@@ -84,7 +84,7 @@ export function HeroEnhanced() {
           {/* Hero Headline */}
           <motion.div variants={itemVariants} className="mb-6">
             <h1 className="text-6xl md:text-7xl lg:text-8xl font-serif font-bold tracking-tighter text-white leading-[1.1] mb-4">
-              Transform Your{" "}
+              Transform Your Selfie{" "}
               <span className="relative inline-block">
                 <motion.span
                   animate={{
@@ -97,7 +97,7 @@ export function HeroEnhanced() {
                   }}
                   className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-cyan-400 bg-[length:200%_auto]"
                 >
-                  Selfie into Art
+                  Into Art
                 </motion.span>
                 <motion.span
                   initial={{ width: 0 }}
@@ -114,8 +114,8 @@ export function HeroEnhanced() {
             variants={itemVariants}
             className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-12 leading-relaxed font-light"
           >
-            Create studio-quality artistic avatars in seconds. From Cyberpunk to Renaissance, 
-            express your true digital identity with cutting-edge AI artistry.
+            Create studio-quality avatars in seconds.
+            From Cyberpunk neon to Renaissance elegance, express your digital identity through next-generation AI portraiture.
           </motion.p>
 
           {/* CTA Buttons */}
@@ -144,6 +144,7 @@ export function HeroEnhanced() {
                 className="w-full h-14 px-8 text-base border-white/20 text-white hover:bg-white/5 hover:text-white rounded-full backdrop-blur-sm transition-all duration-300 font-semibold"
               >
                 Explore Styles
+                <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
             </motion.div>
           </motion.div>
@@ -154,15 +155,15 @@ export function HeroEnhanced() {
             className="flex flex-col sm:flex-row justify-center gap-8 text-center sm:text-left text-sm text-gray-400"
           >
             <div>
-              <p className="font-semibold text-white">10K+</p>
+              <p className="font-semibold text-white text-lg">10K+</p>
               <p>Avatars Created</p>
             </div>
             <div>
-              <p className="font-semibold text-white">&lt;2s</p>
-              <p>Generation Time</p>
+              <p className="font-semibold text-white text-lg">&lt; 2s</p>
+              <p>Lightning-Fast Generation</p>
             </div>
             <div>
-              <p className="font-semibold text-white">100%</p>
+              <p className="font-semibold text-white text-lg">100%</p>
               <p>Private & Secure</p>
             </div>
           </motion.div>

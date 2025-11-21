@@ -32,8 +32,8 @@ export function SocialWall() {
               Created By People Like You
             </h2>
             <p className="text-lg text-gray-400">
-              Thousands of avatars created. <br />
-              Join the community reimagining their digital identity.
+              Thousands have already reinvented their digital identity. <br />
+              Here are a few of the latest transformations:
             </p>
           </motion.div>
         </div>
@@ -46,7 +46,7 @@ export function SocialWall() {
               initial={{ opacity: 0, scale: 0.7, rotateY: 20 }}
               whileInView={{ opacity: 1, scale: 1, rotateY: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: index * 0.08, duration: 0.5 }}
+              transition={{ delay: index * 0.08, duration: 0.5, ease: "easeOut" }}
               whileHover={{ y: -12, scale: 1.08, transition: { duration: 0.3 } }}
               className="group relative aspect-square rounded-2xl overflow-hidden cursor-pointer"
             >
@@ -73,19 +73,6 @@ export function SocialWall() {
             </motion.div>
           ))}
         </div>
-
-        {/* Call to Action */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3, duration: 0.6 }}
-          className="mt-20 text-center"
-        >
-          <button className="px-8 py-4 rounded-full bg-white text-black font-medium text-lg hover:bg-gray-200 transition-all duration-300 shadow-[0_0_30px_rgba(255,255,255,0.1)] hover:shadow-[0_0_40px_rgba(255,255,255,0.2)]">
-            Start Creating
-          </button>
-        </motion.div>
       </div>
     </section>
   );

@@ -5,32 +5,32 @@ const features = [
   {
     icon: Sparkles,
     title: "High-Definition Outputs",
-    description: "4K resolution avatars ready for any platform or print material"
+    description: "Ultra-sharp 4K avatars ready for any platform or layout."
   },
   {
     icon: Repeat2,
     title: "Multiple Variations Per Style",
-    description: "Generate unique iterations to find your perfect look"
+    description: "Explore creative alternatives until you find the perfect look."
   },
   {
     icon: Palette,
     title: "Curated Art Direction",
-    description: "Each style is professionally designed for visual coherence"
+    description: "Every style is professionally designed for consistency and visual polish."
   },
   {
     icon: Zap,
     title: "Quick Turnaround",
-    description: "Get stunning results in seconds, not hours or days"
+    description: "Your avatar appears in seconds—no waiting, no complexity."
   },
   {
     icon: Shield,
     title: "Privacy & Safety",
-    description: "Your photos are processed securely and never stored"
+    description: "Your photos are processed securely and never stored."
   },
   {
     icon: Users,
     title: "Perfect for Everything",
-    description: "Social profiles, branding, creative identity, and beyond"
+    description: "Social media, personal branding, gaming, content creation, and more."
   }
 ];
 
@@ -52,7 +52,7 @@ export function Features() {
               Crafted for Expression
             </h2>
             <p className="text-xl text-gray-400 leading-relaxed">
-              Everything you need to express yourself visually—beautifully.
+              Designed to elevate your digital presence—beautifully and effortlessly.
             </p>
           </motion.div>
         </div>

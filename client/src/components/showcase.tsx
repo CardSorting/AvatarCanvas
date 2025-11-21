@@ -22,16 +22,14 @@ export function Showcase() {
               Difference
             </h2>
             <p className="text-gray-400 text-lg mb-8 leading-relaxed">
-              Our advanced AI analyzes facial structure, lighting, and mood to create 
-              avatars that don't just look like you—they capture your essence in a 
-              completely new dimension.
+              Our AI reconstructs your portrait with precision + artistry, blending your real features with the visual language of each style.
             </p>
             
             <div className="space-y-6">
               {[
-                { title: "Facial Feature Retention", desc: "Maintains your unique identity while applying style" },
-                { title: "Artistic Coherence", desc: "Consistent lighting and texture application" },
-                { title: "High Fidelity Output", desc: "4K resolution ready for professional use" }
+                { title: "Facial Feature Retention", desc: "Your unique identity and expression remain unmistakable." },
+                { title: "Artistic Coherence", desc: "Lighting, texture, color, and style are harmonized for realism." },
+                { title: "High-Fidelity Output", desc: "Crisp, detailed 4K renders suitable for profiles, branding, or print." }
               ].map((item, i) => (
                 <div key={i} className="flex gap-4">
                   <div className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center shrink-0 font-mono text-accent">

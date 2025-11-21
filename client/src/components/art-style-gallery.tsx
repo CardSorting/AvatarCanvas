@@ -16,7 +16,7 @@ const styles = [
     id: 1,
     name: "Anime",
     image: animeImg,
-    description: "Expressive illustrated style",
+    description: "Soft shading, stylized proportions, vivid personality",
     category: "Illustration",
     accentColor: "from-pink-500/30 to-purple-500/20"
   },
@@ -24,7 +24,7 @@ const styles = [
     id: 2,
     name: "Studio Ghibli",
     image: oilImg,
-    description: "Painterly masterpiece aesthetic",
+    description: "Hand-painted charm with warm, cinematic palettes",
     category: "Classic",
     accentColor: "from-amber-500/30 to-orange-500/20"
   },
@@ -32,7 +32,7 @@ const styles = [
     id: 3,
     name: "Pixar 3D",
     image: pixarImg,
-    description: "Soft clay-like render",
+    description: "Rounded forms, subtle lighting, animated-film presence",
     category: "3D",
     accentColor: "from-blue-500/30 to-cyan-500/20"
   },
@@ -40,7 +40,7 @@ const styles = [
     id: 4,
     name: "Minimal Vector",
     image: minimalImg,
-    description: "Clean geometric design",
+    description: "Bold lines, modern flat design, graphic simplicity",
     category: "Digital",
     accentColor: "from-green-500/30 to-emerald-500/20"
   },
@@ -48,7 +48,7 @@ const styles = [
     id: 5,
     name: "Cyberpunk",
     image: cyberpunkImg,
-    description: "Neon-lit futuristic",
+    description: "Vibrant highlights, holographic textures, edgy sci-fi energy",
     category: "Sci-Fi",
     accentColor: "from-indigo-500/30 to-cyan-500/20"
   },
@@ -56,7 +56,7 @@ const styles = [
     id: 6,
     name: "Fashion Editorial",
     image: fashionImg,
-    description: "Luxury magazine aesthetic",
+    description: "High-contrast lighting, elegant composition, couture flair",
     category: "Fashion",
     accentColor: "from-rose-500/30 to-pink-500/20"
   },
@@ -64,7 +64,7 @@ const styles = [
     id: 7,
     name: "Watercolor",
     image: watercolorImg,
-    description: "Soft impressionist wash",
+    description: "Loose brushwork with organic color bleeding",
     category: "Fine Art",
     accentColor: "from-blue-400/30 to-purple-400/20"
   },
@@ -72,7 +72,7 @@ const styles = [
     id: 8,
     name: "Vaporwave",
     image: vaporwaveImg,
-    description: "80s/90s retro synth",
+    description: "Dreamy gradients, 80s/90s surrealism, soft neon haze",
     category: "Retro",
     accentColor: "from-pink-500/30 to-blue-500/20"
   },
@@ -80,7 +80,7 @@ const styles = [
     id: 9,
     name: "Comic Ink",
     image: comicImg,
-    description: "Bold graphic novel style",
+    description: "Bold outlines, dramatic shading, expressive detail",
     category: "Illustration",
     accentColor: "from-yellow-500/30 to-orange-500/20"
   },
@@ -88,7 +88,7 @@ const styles = [
     id: 10,
     name: "Fantasy Light",
     image: fantasyImg,
-    description: "Ethereal magical portrait",
+    description: "Glowing ambient light, mystical atmosphere",
     category: "Fantasy",
     accentColor: "from-purple-500/30 to-violet-500/20"
   }
@@ -114,8 +114,8 @@ export function ArtStyleGallery() {
               Find Your Style
             </h2>
             <p className="text-lg text-gray-400 leading-relaxed">
-              Choose from a curated gallery of unique art directions. <br className="hidden sm:block" />
-              <span className="text-white font-semibold">Your vibe. Your identity. Your aesthetic.</span>
+              A curated library of distinctive art directions— <br className="hidden sm:block" />
+              <span className="text-white font-semibold">each crafted to help you express your vibe, your identity, your aesthetic.</span>
             </p>
           </motion.div>
         </div>

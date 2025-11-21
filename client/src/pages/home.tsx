@@ -3,9 +3,9 @@ import { ArtStyleGallery } from "@/components/art-style-gallery";
 import { Showcase } from "@/components/showcase";
 import { Features } from "@/components/features";
 import { SocialWall } from "@/components/social-wall";
+import { FinalCTA } from "@/components/final-cta";
 import { AmbientBackground } from "@/components/ambient-background";
 import { SectionDivider } from "@/components/section-divider";
-import { ScrollReveal } from "@/components/scroll-reveal";
 import { motion } from "framer-motion";
 
 export default function Home() {
@@ -74,10 +74,14 @@ export default function Home() {
         >
           <SocialWall />
         </motion.div>
+
+        <SectionDivider direction="down" />
+        
+        <FinalCTA />
       </main>
 
       {/* Footer */}
-      <footer className="py-12 border-t border-white/10 bg-black">
+      <footer className="py-12 border-t border-white/10 bg-black relative z-20">
         <div className="container px-4 md:px-6 flex flex-col md:flex-row justify-between items-center gap-6">
           <span className="font-serif text-xl font-bold">AvatarGen.</span>
           <div className="flex gap-6 text-sm text-gray-400">
