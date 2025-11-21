@@ -38,7 +38,7 @@ export function Showcase() {
               initial={{ opacity: 0, x: -40 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.5, ease: "easeOut" }}
             >
               <h2 className="text-5xl md:text-6xl lg:text-7xl font-serif font-bold text-white mb-8 lg:mb-10 leading-tight">
                 See the <br />
@@ -58,7 +58,7 @@ export function Showcase() {
                       initial={{ opacity: 0, x: -20 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }}
-                      transition={{ delay: i * 0.15, duration: 0.6 }}
+                      transition={{ delay: i * 0.08, duration: 0.3, ease: "easeOut" }}
                       onHoverStart={() => setHoveredIndex(i)}
                       onHoverEnd={() => setHoveredIndex(null)}
                       className="group flex gap-5 lg:gap-6 p-5 lg:p-6 rounded-2xl border border-white/5 hover:border-white/20 bg-gradient-to-r from-white/[0.01] to-white/[0.02] hover:from-white/[0.05] hover:to-white/[0.02] transition-all duration-300 cursor-pointer"
@@ -95,7 +95,7 @@ export function Showcase() {
               initial={{ opacity: 0, x: 40, scale: 0.95 }}
               whileInView={{ opacity: 1, x: 0, scale: 1 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.5, ease: "easeOut" }}
               className="relative"
             >
               <div className="relative h-[500px] md:h-[650px] lg:h-[700px] 2xl:h-[800px] rounded-3xl lg:rounded-4xl overflow-hidden border border-white/10 select-none group shadow-[0_20px_60px_rgba(0,0,0,0.5)] hover:shadow-[0_30px_80px_rgba(99,102,241,0.1)] transition-all duration-500">
@@ -123,7 +123,7 @@ export function Showcase() {
                 className="absolute top-0 bottom-0 w-0.5 bg-gradient-to-b from-cyan-400 via-indigo-400 to-purple-400 cursor-ew-resize z-20 shadow-[0_0_30px_rgba(99,102,241,0.5)]"
                 style={{ left: `${sliderPosition}%` }}
                 animate={{ boxShadow: [`0_0_30px_rgba(99,102,241,0.3)`, `0_0_40px_rgba(99,102,241,0.6)`, `0_0_30px_rgba(99,102,241,0.3)`] }}
-                transition={{ duration: 2, repeat: Infinity }}
+                transition={{ duration: 1, repeat: Infinity }}
               />
 
               {/* Slider Handle */}
@@ -136,10 +136,10 @@ export function Showcase() {
                     scale: [1, 1.15, 1],
                     boxShadow: ['0_0_20px_rgba(0,0,0,0.3)', '0_0_40px_rgba(99,102,241,0.5)', '0_0_20px_rgba(0,0,0,0.3)']
                   }}
-                  transition={{ duration: 2, repeat: Infinity }}
+                  transition={{ duration: 1, repeat: Infinity }}
                   className="absolute top-1/2 -translate-y-1/2 w-14 h-14 bg-white rounded-full shadow-[0_0_30px_rgba(0,0,0,0.5)] flex items-center justify-center backdrop-blur-sm"
                 >
-                  <motion.div animate={{ x: [0, 2, 0] }} transition={{ duration: 1.5, repeat: Infinity }}>
+                  <motion.div animate={{ x: [0, 2, 0] }} transition={{ duration: 0.8, repeat: Infinity }}>
                     <ArrowRightLeft className="w-5 h-5 text-black" />
                   </motion.div>
                 </motion.div>
@@ -159,7 +159,7 @@ export function Showcase() {
               <motion.div
                 initial={{ opacity: 0, y: -10 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4 }}
+                transition={{ delay: 0.2, duration: 0.3 }}
                 className="absolute top-6 left-6 px-4 py-2 bg-black/70 backdrop-blur-md border border-white/20 text-xs text-white font-semibold uppercase tracking-widest rounded-full"
               >
                 Original
@@ -167,7 +167,7 @@ export function Showcase() {
               <motion.div
                 initial={{ opacity: 0, y: -10 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 }}
+                transition={{ delay: 0.25, duration: 0.3 }}
                 className="absolute top-6 right-6 px-4 py-2 bg-gradient-to-r from-indigo-600/80 to-cyan-600/60 backdrop-blur-md border border-indigo-400/30 text-xs text-white font-semibold uppercase tracking-widest rounded-full shadow-[0_0_20px_rgba(99,102,241,0.3)]"
               >
                 Cyberpunk
@@ -177,7 +177,7 @@ export function Showcase() {
               <motion.div
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
-                transition={{ delay: 0.6 }}
+                transition={{ delay: 0.3, duration: 0.3 }}
                 className="absolute bottom-6 left-1/2 -translate-x-1/2 px-4 py-2 bg-white/5 backdrop-blur-sm border border-white/10 text-xs text-gray-300 rounded-full"
               >
                 Drag to compare

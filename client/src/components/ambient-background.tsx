@@ -62,10 +62,10 @@ export function AmbientBackground() {
             y: Math.random() * window.innerHeight,
           }}
           transition={{
-            duration: 5 + Math.random() * 10,
+            duration: 3 + Math.random() * 5,
             repeat: Infinity,
             ease: "easeInOut",
-            delay: Math.random() * 5,
+            delay: Math.random() * 3,
           }}
           className="absolute w-1 h-1 bg-white rounded-full shadow-[0_0_10px_rgba(255,255,255,0.8)]"
         />

@@ -44,7 +44,7 @@ export function Features() {
             opacity: [0.1, 0.25, 0.1],
             x: [0, 30, 0]
           }}
-          transition={{ duration: 8, repeat: Infinity }}
+          transition={{ duration: 4, repeat: Infinity }}
           className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-gradient-to-b from-primary/20 to-transparent rounded-full blur-[100px]"
         />
         <motion.div 
@@ -52,7 +52,7 @@ export function Features() {
             opacity: [0.1, 0.2, 0.1],
             x: [0, -30, 0]
           }}
-          transition={{ duration: 10, repeat: Infinity }}
+          transition={{ duration: 5, repeat: Infinity }}
           className="absolute bottom-1/4 right-0 w-[500px] h-[500px] bg-gradient-to-t from-cyan-600/15 to-transparent rounded-full blur-[100px]"
         />
       </div>
@@ -65,7 +65,7 @@ export function Features() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.4, ease: "easeOut" }}
           >
             <h2 className="text-5xl md:text-6xl lg:text-7xl font-serif font-bold text-white mb-6 lg:mb-8">
               Crafted for Expression
@@ -86,8 +86,8 @@ export function Features() {
                 whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ 
-                  delay: index * 0.1, 
-                  duration: 0.8,
+                  delay: index * 0.05, 
+                  duration: 0.4,
                   type: "spring",
                   bounce: 0.3
                 }}
@@ -95,7 +95,7 @@ export function Features() {
                   y: -16,
                   scale: 1.05,
                   boxShadow: "0 30px 80px rgba(121,40,202,0.2)",
-                  transition: { duration: 0.4 }
+                  transition: { duration: 0.2 }
                 }}
                 whileTap={{ scale: 0.95 }}
                 className="group relative p-8 lg:p-12 rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.05] to-white/[0.01] hover:border-primary/50 transition-all duration-300 backdrop-blur-md overflow-hidden shadow-xl"
@@ -111,7 +111,7 @@ export function Features() {
                   <motion.div 
                     className="w-14 h-14 lg:w-16 lg:h-16 rounded-2xl bg-gradient-to-br from-primary/20 to-primary/5 border border-primary/30 flex items-center justify-center mb-6 lg:mb-8 group-hover:from-primary/40 group-hover:to-primary/10 transition-all duration-300 shadow-lg"
                     animate={{ scale: [1, 1.1, 1] }}
-                    transition={{ duration: 3, repeat: Infinity, delay: index * 0.2 }}
+                    transition={{ duration: 1.5, repeat: Infinity, delay: index * 0.1 }}
                   >
                     <motion.div
                       whileHover={{ scale: 1.2, rotate: 10 }}
@@ -133,7 +133,7 @@ export function Features() {
                 <motion.div 
                   className="absolute inset-0 opacity-0 group-hover:opacity-40 transition-opacity bg-gradient-to-r from-transparent via-white/40 to-transparent -skew-x-12"
                   animate={{ x: [-100, 500] }}
-                  transition={{ duration: 2, repeat: Infinity, repeatDelay: 4 }}
+                  transition={{ duration: 1, repeat: Infinity, repeatDelay: 2 }}
                 />
               </motion.div>
             );

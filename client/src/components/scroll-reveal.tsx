@@ -23,7 +23,7 @@ export function ScrollReveal({ children, delay = 0, direction = "up" }: ScrollRe
       whileInView={variant.animate}
       viewport={{ once: true, margin: "-100px" }}
       transition={{
-        duration: 0.7,
+        duration: 0.4,
         delay,
         ease: [0.22, 1, 0.36, 1],
       }}

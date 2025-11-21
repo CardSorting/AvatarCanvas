@@ -15,7 +15,7 @@ export function FinalCTA() {
           opacity: [0.2, 0.5, 0.2],
           y: [0, 50, 0]
         }}
-        transition={{ duration: 8, repeat: Infinity }}
+        transition={{ duration: 4, repeat: Infinity }}
         className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-gradient-to-r from-primary/30 to-purple-600/20 rounded-full blur-[120px] pointer-events-none"
       />
       <motion.div
@@ -24,7 +24,7 @@ export function FinalCTA() {
           opacity: [0.2, 0.4, 0.2],
           y: [50, 0, 50]
         }}
-        transition={{ duration: 10, repeat: Infinity }}
+        transition={{ duration: 5, repeat: Infinity }}
         className="absolute bottom-1/4 right-1/4 w-[600px] h-[600px] bg-gradient-to-l from-cyan-600/20 to-blue-900/30 rounded-full blur-[140px] pointer-events-none"
       />
 
@@ -33,12 +33,12 @@ export function FinalCTA() {
           initial={{ opacity: 0, y: 60, scale: 0.9 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 1, type: "spring", bounce: 0.3 }}
+          transition={{ duration: 0.6, type: "spring", bounce: 0.3 }}
         >
           <motion.div 
             className="mb-8 inline-block"
             animate={{ y: [0, -5, 0] }}
-            transition={{ duration: 3, repeat: Infinity }}
+            transition={{ duration: 1.5, repeat: Infinity }}
           >
             <span className="inline-block px-4 py-2 rounded-full bg-primary/10 border border-primary/30 text-sm font-bold text-primary uppercase tracking-widest">
               Final Step

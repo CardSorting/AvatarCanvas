@@ -17,7 +17,7 @@ export function SectionDivider({ direction = "down" }: SectionDividerProps) {
       {/* Glow effect */}
       <motion.div
         animate={{ opacity: [0.3, 0.6, 0.3] }}
-        transition={{ duration: 3, repeat: Infinity }}
+        transition={{ duration: 1.5, repeat: Infinity }}
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-px bg-gradient-to-r from-transparent via-primary to-transparent blur-lg"
       />
 
@@ -36,7 +36,7 @@ export function SectionDivider({ direction = "down" }: SectionDividerProps) {
           initial={{ pathLength: 0, opacity: 0 }}
           whileInView={{ pathLength: 1, opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 1.2 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
         />
         <defs>
           <linearGradient id="dividerGradient" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -52,19 +52,19 @@ export function SectionDivider({ direction = "down" }: SectionDividerProps) {
         initial={{ scaleX: 0, opacity: 0 }}
         whileInView={{ scaleX: 1, opacity: 1 }}
         viewport={{ once: true }}
-        transition={{ delay: 0.3, duration: 1 }}
+        transition={{ delay: 0.15, duration: 0.5, ease: "easeOut" }}
         className="absolute top-1/2 -translate-y-1/2 w-80 h-0.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-transparent via-primary to-transparent"
       />
       
       {/* Glow accents */}
       <motion.div
         animate={{ opacity: [0, 1, 0], scale: [1, 1.2, 1] }}
-        transition={{ duration: 2, repeat: Infinity }}
+        transition={{ duration: 1, repeat: Infinity }}
         className="absolute top-1/2 left-1/4 -translate-y-1/2 w-32 h-px bg-gradient-to-r from-primary/0 via-primary to-primary/0 blur-md"
       />
       <motion.div
         animate={{ opacity: [0, 0.8, 0], scale: [1, 1.2, 1] }}
-        transition={{ duration: 2.5, repeat: Infinity, delay: 0.5 }}
+        transition={{ duration: 1.2, repeat: Infinity, delay: 0.25 }}
         className="absolute top-1/2 right-1/4 -translate-y-1/2 w-40 h-px bg-gradient-to-r from-cyan-500/0 via-cyan-500 to-cyan-500/0 blur-md"
       />
     </motion.div>

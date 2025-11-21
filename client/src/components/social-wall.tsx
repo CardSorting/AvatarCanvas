@@ -24,7 +24,7 @@ export function SocialWall() {
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <motion.div 
           animate={{ opacity: [0.1, 0.3, 0.1] }}
-          transition={{ duration: 5, repeat: Infinity }}
+          transition={{ duration: 2.5, repeat: Infinity }}
           className="absolute top-0 right-1/4 w-[400px] h-[400px] bg-primary/10 rounded-full blur-[100px]"
         />
       </div>
@@ -35,7 +35,7 @@ export function SocialWall() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.4, ease: "easeOut" }}
           >
             <h2 className="text-5xl md:text-6xl lg:text-7xl font-serif font-bold text-white mb-6 lg:mb-8">
               Created By People Like You
@@ -56,17 +56,17 @@ export function SocialWall() {
               whileInView={{ opacity: 1, scale: 1, rotateX: 0, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ 
-                delay: (index % 6) * 0.06, 
-                duration: 0.7,
+                delay: (index % 6) * 0.03, 
+                duration: 0.4,
                 type: "spring",
-                bounce: 0.4
+                bounce: 0.3
               }}
               whileHover={{ 
                 y: -16, 
                 scale: 1.12,
                 rotateZ: 2,
                 boxShadow: "0 20px 60px rgba(121, 40, 202, 0.3)",
-                transition: { duration: 0.4 } 
+                transition: { duration: 0.2 } 
               }}
               className="group relative aspect-square rounded-3xl overflow-hidden cursor-pointer shadow-lg"
             >
@@ -77,7 +77,7 @@ export function SocialWall() {
                 className="w-full h-full object-cover"
                 animate={{ scale: 1 }}
                 whileHover={{ scale: 1.2 }}
-                transition={{ duration: 0.6 }}
+                transition={{ duration: 0.3, ease: "easeOut" }}
               />
 
               {/* Cinematic border and glow */}

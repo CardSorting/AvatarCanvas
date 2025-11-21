@@ -8,8 +8,8 @@ const containerVariants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.15,
-      delayChildren: 0.3,
+      staggerChildren: 0.08,
+      delayChildren: 0.15,
     },
   },
 };
@@ -21,7 +21,8 @@ const itemVariants = {
     y: 0,
     filter: "blur(0px)",
     transition: {
-      duration: 1,
+      duration: 0.5,
+      ease: "easeOut",
     },
   },
 };
@@ -41,7 +42,7 @@ export function HeroEnhanced() {
           alt="Digital Transformation Background"
           initial={{ scale: 1.2, opacity: 0 }}
           animate={{ scale: 1, opacity: 0.6 }}
-          transition={{ duration: 2, ease: "easeOut" }}
+          transition={{ duration: 1, ease: "easeOut" }}
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/50 to-black" />
@@ -88,7 +89,7 @@ export function HeroEnhanced() {
                     <motion.span 
                       className="absolute inset-0 bg-gradient-to-r from-primary via-purple-500 to-pink-500 opacity-80"
                       animate={{ backgroundPosition: ["0% 50%", "100% 50%"] }}
-                      transition={{ duration: 3, repeat: Infinity, repeatType: "mirror" }}
+                      transition={{ duration: 1.5, repeat: Infinity, repeatType: "mirror" }}
                     />
                     <span className="relative text-2xl md:text-4xl font-sans text-white font-bold tracking-widest z-10">AI</span>
                  </motion.span>
@@ -167,7 +168,7 @@ export function HeroEnhanced() {
       <motion.div
         style={{ opacity }}
         animate={{ y: [0, 10, 0] }}
-        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+        transition={{ duration: 1, repeat: Infinity, ease: "easeInOut" }}
         className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 cursor-pointer pointer-events-none"
       >
         <div className="w-[1px] h-12 bg-gradient-to-b from-transparent via-white/50 to-transparent" />
