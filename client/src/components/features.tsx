@@ -63,11 +63,12 @@ export function Features() {
             return (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 30, scale: 0.95 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.1, duration: 0.6 }}
-                whileHover={{ y: -8, transition: { duration: 0.3 } }}
+                transition={{ delay: index * 0.12, duration: 0.6 }}
+                whileHover={{ y: -12, transition: { duration: 0.3 } }}
+                whileTap={{ scale: 0.98 }}
                 className="group relative p-8 rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.02] to-white/[0.01] hover:border-white/20 transition-all duration-300 backdrop-blur-sm overflow-hidden"
               >
                 {/* Soft gradient on hover */}

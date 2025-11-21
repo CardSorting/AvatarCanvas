@@ -150,7 +150,11 @@ export function ArtStyleGallery() {
               />
               
               {/* Soft shadow + color-matched accent gradient on hover */}
-              <div className={`absolute inset-0 bg-gradient-to-t ${style.accentColor} opacity-0 group-hover:opacity-100 transition-opacity duration-500 mix-blend-screen`} />
+              <motion.div
+                className={`absolute inset-0 bg-gradient-to-t ${style.accentColor} opacity-0 group-hover:opacity-100 mix-blend-screen`}
+                animate={{ opacity: hoveredId === style.id ? 0.8 : 0 }}
+                transition={{ duration: 0.4 }}
+              />
               
               {/* Dark overlay */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-300" />

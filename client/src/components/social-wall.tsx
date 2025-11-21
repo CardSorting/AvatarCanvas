@@ -43,11 +43,11 @@ export function SocialWall() {
           {avatars.map((avatar, index) => (
             <motion.div
               key={`${avatar.id}-${index}`}
-              initial={{ opacity: 0, scale: 0.8 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0, scale: 0.7, rotateY: 20 }}
+              whileInView={{ opacity: 1, scale: 1, rotateY: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: index * 0.05, duration: 0.4 }}
-              whileHover={{ y: -8, transition: { duration: 0.3 } }}
+              transition={{ delay: index * 0.08, duration: 0.5 }}
+              whileHover={{ y: -12, scale: 1.08, transition: { duration: 0.3 } }}
               className="group relative aspect-square rounded-2xl overflow-hidden cursor-pointer"
             >
               {/* Avatar Image */}

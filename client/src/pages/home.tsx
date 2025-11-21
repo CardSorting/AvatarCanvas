@@ -1,13 +1,17 @@
-import { Hero } from "@/components/hero";
+import { HeroEnhanced } from "@/components/hero-enhanced";
 import { ArtStyleGallery } from "@/components/art-style-gallery";
 import { Showcase } from "@/components/showcase";
 import { Features } from "@/components/features";
 import { SocialWall } from "@/components/social-wall";
+import { AmbientBackground } from "@/components/ambient-background";
+import { SectionDivider } from "@/components/section-divider";
+import { ScrollReveal } from "@/components/scroll-reveal";
 import { motion } from "framer-motion";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-black text-white relative">
+      <AmbientBackground />
       {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-50 px-6 py-6 pointer-events-none">
         <div className="container mx-auto flex justify-between items-center">
@@ -28,12 +32,48 @@ export default function Home() {
         </div>
       </nav>
 
-      <main>
-        <Hero />
-        <ArtStyleGallery />
-        <Showcase />
-        <Features />
-        <SocialWall />
+      <main className="relative z-20">
+        <HeroEnhanced />
+        
+        <SectionDivider direction="down" />
+        
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+        >
+          <ArtStyleGallery />
+        </motion.div>
+
+        <SectionDivider direction="up" />
+        
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+        >
+          <Showcase />
+        </motion.div>
+
+        <SectionDivider direction="down" />
+        
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+        >
+          <Features />
+        </motion.div>
+
+        <SectionDivider direction="up" />
+        
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+        >
+          <SocialWall />
+        </motion.div>
       </main>
 
       {/* Footer */}
