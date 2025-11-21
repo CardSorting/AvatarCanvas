@@ -1,5 +1,5 @@
-import { motion } from "framer-motion";
-import { useState } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useState, useRef } from "react";
 import cyberpunkImg from "@assets/generated_images/cyberpunk_style_avatar_portrait.png";
 import oilImg from "@assets/generated_images/renaissance_oil_painting_style_avatar.png";
 import animeImg from "@assets/generated_images/anime_style_avatar_portrait.png";
@@ -18,7 +18,7 @@ const styles = [
     image: animeImg,
     description: "Soft shading, stylized proportions, vivid personality",
     category: "Illustration",
-    accentColor: "from-pink-500/30 to-purple-500/20"
+    accentColor: "from-pink-500 to-purple-600"
   },
   {
     id: 2,
@@ -26,7 +26,7 @@ const styles = [
     image: oilImg,
     description: "Hand-painted charm with warm, cinematic palettes",
     category: "Classic",
-    accentColor: "from-amber-500/30 to-orange-500/20"
+    accentColor: "from-amber-500 to-orange-600"
   },
   {
     id: 3,
@@ -34,7 +34,7 @@ const styles = [
     image: pixarImg,
     description: "Rounded forms, subtle lighting, animated-film presence",
     category: "3D",
-    accentColor: "from-blue-500/30 to-cyan-500/20"
+    accentColor: "from-blue-500 to-cyan-600"
   },
   {
     id: 4,
@@ -42,7 +42,7 @@ const styles = [
     image: minimalImg,
     description: "Bold lines, modern flat design, graphic simplicity",
     category: "Digital",
-    accentColor: "from-green-500/30 to-emerald-500/20"
+    accentColor: "from-green-500 to-emerald-600"
   },
   {
     id: 5,
@@ -50,7 +50,7 @@ const styles = [
     image: cyberpunkImg,
     description: "Vibrant highlights, holographic textures, edgy sci-fi energy",
     category: "Sci-Fi",
-    accentColor: "from-indigo-500/30 to-cyan-500/20"
+    accentColor: "from-indigo-500 to-cyan-600"
   },
   {
     id: 6,
@@ -58,7 +58,7 @@ const styles = [
     image: fashionImg,
     description: "High-contrast lighting, elegant composition, couture flair",
     category: "Fashion",
-    accentColor: "from-rose-500/30 to-pink-500/20"
+    accentColor: "from-rose-500 to-pink-600"
   },
   {
     id: 7,
@@ -66,7 +66,7 @@ const styles = [
     image: watercolorImg,
     description: "Loose brushwork with organic color bleeding",
     category: "Fine Art",
-    accentColor: "from-blue-400/30 to-purple-400/20"
+    accentColor: "from-blue-400 to-purple-500"
   },
   {
     id: 8,
@@ -74,7 +74,7 @@ const styles = [
     image: vaporwaveImg,
     description: "Dreamy gradients, 80s/90s surrealism, soft neon haze",
     category: "Retro",
-    accentColor: "from-pink-500/30 to-blue-500/20"
+    accentColor: "from-pink-500 to-blue-500"
   },
   {
     id: 9,
@@ -82,7 +82,7 @@ const styles = [
     image: comicImg,
     description: "Bold outlines, dramatic shading, expressive detail",
     category: "Illustration",
-    accentColor: "from-yellow-500/30 to-orange-500/20"
+    accentColor: "from-yellow-500 to-orange-600"
   },
   {
     id: 10,
@@ -90,93 +90,111 @@ const styles = [
     image: fantasyImg,
     description: "Glowing ambient light, mystical atmosphere",
     category: "Fantasy",
-    accentColor: "from-purple-500/30 to-violet-500/20"
+    accentColor: "from-purple-500 to-violet-600"
   }
 ];
 
 export function ArtStyleGallery() {
   const [hoveredId, setHoveredId] = useState<number | null>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start end", "end start"]
+  });
+
+  const y = useTransform(scrollYProgress, [0, 1], [100, -100]);
+  const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0]);
 
   return (
-    <section className="py-24 lg:py-40 bg-black relative overflow-hidden">
-      {/* Subtle gradient background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-indigo-950/5 to-transparent pointer-events-none" />
+    <section ref={containerRef} className="py-24 lg:py-40 bg-black relative overflow-hidden perspective-[2000px]">
+      {/* Dynamic Background Blobs */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+         <motion.div 
+            style={{ y: useTransform(scrollYProgress, [0, 1], [0, -200]) }}
+            className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[120px]"
+         />
+         <motion.div 
+            style={{ y: useTransform(scrollYProgress, [0, 1], [0, 200]) }}
+            className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[120px]"
+         />
+      </div>
       
       <div className="container px-4 md:px-6 lg:px-8 max-w-[1600px] mx-auto relative z-10">
-        <div className="text-center max-w-4xl mx-auto mb-16 lg:mb-24">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <h2 className="text-5xl md:text-6xl lg:text-7xl font-serif font-bold text-white mb-6 lg:mb-8">
+        <div className="text-center max-w-4xl mx-auto mb-20 lg:mb-32">
+          <motion.div style={{ opacity, y }}>
+            <h2 className="text-5xl md:text-7xl lg:text-8xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-white to-white/40 mb-8 tracking-tight">
               Find Your Style
             </h2>
-            <p className="text-lg lg:text-xl text-gray-400 leading-relaxed max-w-2xl mx-auto">
+            <p className="text-xl md:text-2xl text-gray-400 leading-relaxed max-w-3xl mx-auto font-light">
               A curated library of distinctive art directions— <br className="hidden sm:block" />
-              <span className="text-white font-semibold">each crafted to help you express your vibe, your identity, your aesthetic.</span>
+              <span className="text-white font-medium">each crafted to help you express your vibe, your identity, your aesthetic.</span>
             </p>
           </motion.div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-6 lg:gap-8 perspective-[1000px]">
           {styles.map((style, index) => (
             <motion.div
               key={style.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.08, duration: 0.5 }}
+              initial={{ opacity: 0, y: 100, rotateX: 10 }}
+              whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ 
+                delay: index * 0.05, 
+                duration: 0.8,
+                type: "spring",
+                bounce: 0.3
+              }}
               onHoverStart={() => setHoveredId(style.id)}
               onHoverEnd={() => setHoveredId(null)}
               whileHover={{ 
-                rotateX: 5, 
-                rotateY: -5,
-                z: 20,
-                transition: { duration: 0.3 }
+                y: -20,
+                scale: 1.05,
+                zIndex: 50,
+                transition: { duration: 0.4, ease: "easeOut" }
               }}
-              className="group relative aspect-[3/4] rounded-2xl overflow-hidden cursor-pointer"
-              style={{
-                perspective: "1000px",
-                transformStyle: "preserve-3d"
-              }}
+              className="group relative aspect-[3/4] rounded-3xl overflow-hidden cursor-pointer bg-gray-900 shadow-2xl transform-gpu"
             >
               {/* Image */}
-              <img
+              <motion.img
                 src={style.image}
                 alt={style.name}
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-120"
+                className="w-full h-full object-cover"
+                animate={{ 
+                   scale: hoveredId === style.id ? 1.15 : 1 
+                }}
+                transition={{ duration: 0.7 }}
               />
               
-              {/* Soft shadow + color-matched accent gradient on hover */}
-              <motion.div
-                className={`absolute inset-0 bg-gradient-to-t ${style.accentColor} opacity-0 group-hover:opacity-100 mix-blend-screen`}
-                animate={{ opacity: hoveredId === style.id ? 0.8 : 0 }}
-                transition={{ duration: 0.4 }}
-              />
+              {/* Cinematic Gradient Overlay */}
+              <div className={`absolute inset-0 bg-gradient-to-t ${style.accentColor.replace('from-', 'from-').replace('to-', 'to-')} opacity-0 group-hover:opacity-40 mix-blend-overlay transition-opacity duration-500`} />
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-60 group-hover:opacity-90 transition-opacity duration-500" />
               
-              {/* Dark overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-300" />
-              
-              {/* Soft shadow outside */}
-              <div className="absolute -inset-2 bg-gradient-to-t from-black/40 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10 blur-xl" />
-              
-              {/* Content - slides up on hover */}
-              <div className="absolute bottom-0 left-0 w-full p-6 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                <span className="text-xs font-medium text-accent/80 uppercase tracking-widest mb-2 block">
-                  {style.category}
-                </span>
-                <h3 className="text-xl font-bold text-white mb-2 font-serif">
-                  {style.name}
-                </h3>
-                <p className="text-sm text-gray-300 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">
-                  {style.description}
-                </p>
-              </div>
+              {/* Glass Reflection Effect */}
+              <div className="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
-              {/* Rim light effect on hover */}
-              <div className="absolute inset-0 border-2 border-white/0 group-hover:border-white/10 rounded-2xl transition-colors duration-300" />
+              {/* Content */}
+              <div className="absolute bottom-0 left-0 w-full p-6 flex flex-col justify-end h-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500 ease-out">
+                <motion.div
+                   initial={{ opacity: 0.8, y: 0 }}
+                   animate={{ 
+                      opacity: hoveredId === style.id ? 1 : 0.8,
+                      y: hoveredId === style.id ? 0 : 10
+                   }}
+                >
+                   <span className="inline-block px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-white/90 bg-white/10 backdrop-blur-md rounded-full mb-3 border border-white/10 shadow-lg">
+                     {style.category}
+                   </span>
+                   <h3 className="text-2xl font-bold text-white mb-2 leading-tight">
+                     {style.name}
+                   </h3>
+                   <div className="h-0 overflow-hidden group-hover:h-auto transition-all duration-500">
+                      <p className="text-sm text-gray-300 pt-2 border-t border-white/10 mt-2 leading-relaxed font-light">
+                        {style.description}
+                      </p>
+                   </div>
+                </motion.div>
+              </div>
             </motion.div>
           ))}
         </div>

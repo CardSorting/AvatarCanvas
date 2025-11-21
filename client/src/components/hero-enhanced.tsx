@@ -1,6 +1,6 @@
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Sparkles, ChevronDown } from "lucide-react";
+import { ArrowRight, Sparkles, ChevronDown, Play } from "lucide-react";
 import heroBg from "@assets/generated_images/abstract_digital_art_transformation_background.png";
 
 const containerVariants = {
@@ -15,176 +15,166 @@ const containerVariants = {
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
+  hidden: { opacity: 0, y: 30, filter: "blur(10px)" },
   visible: {
     opacity: 1,
     y: 0,
+    filter: "blur(0px)",
     transition: {
-      duration: 0.8,
+      duration: 1,
+      ease: "easeOut",
     },
   },
 };
 
 export function HeroEnhanced() {
+  const { scrollY } = useScroll();
+  const y = useTransform(scrollY, [0, 1000], [0, 400]);
+  const opacity = useTransform(scrollY, [0, 500], [1, 0]);
+  const scale = useTransform(scrollY, [0, 1000], [1, 1.2]);
+
   return (
-    <section className="relative h-screen w-full overflow-hidden flex items-center justify-center bg-black">
-      {/* Animated background with parallax */}
-      <div className="absolute inset-0 z-0">
+    <section className="relative min-h-screen w-full overflow-hidden flex items-center justify-center bg-black/0 perspective-[1000px]">
+      {/* Parallax Background */}
+      <motion.div style={{ y, scale }} className="absolute inset-0 z-0">
         <motion.img
           src={heroBg}
           alt="Digital Transformation Background"
-          initial={{ scale: 1.1 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 1.2, ease: "easeOut" }}
-          className="w-full h-full object-cover opacity-60"
+          initial={{ scale: 1.2, opacity: 0 }}
+          animate={{ scale: 1, opacity: 0.6 }}
+          transition={{ duration: 2, ease: "easeOut" }}
+          className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/60 to-black" />
-        <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 brightness-100 contrast-150 mix-blend-overlay" />
-      </div>
-
-      {/* Animated gradient orbs */}
-      <motion.div
-        animate={{
-          y: [0, 30, 0],
-          opacity: [0.5, 0.8, 0.5],
-        }}
-        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-1/4 left-1/4 w-96 h-96 bg-gradient-to-br from-indigo-600/40 to-purple-600/20 rounded-full blur-[128px]"
-      />
-      <motion.div
-        animate={{
-          y: [30, 0, 30],
-          opacity: [0.4, 0.7, 0.4],
-        }}
-        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-gradient-to-br from-cyan-500/30 to-blue-500/10 rounded-full blur-[128px]"
-      />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/50 to-black" />
+      </motion.div>
 
       <div className="container relative z-10 px-4 md:px-6 flex flex-col items-center text-center">
         <motion.div
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="w-full max-w-4xl"
+          style={{ opacity }}
+          className="w-full max-w-5xl"
         >
           {/* Badge */}
-          <motion.div variants={itemVariants} className="mb-8">
+          <motion.div variants={itemVariants} className="mb-8 flex justify-center">
             <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.3, duration: 0.6 }}
-              whileHover={{ scale: 1.05 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-md text-sm text-white/80 hover:border-accent/50 hover:bg-white/10 transition-all cursor-pointer"
+              whileHover={{ scale: 1.05, boxShadow: "0 0 20px rgba(121, 40, 202, 0.4)" }}
+              whileTap={{ scale: 0.95 }}
+              className="group flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-xl hover:bg-white/10 hover:border-primary/50 transition-all cursor-pointer shadow-[0_8px_32px_rgba(0,0,0,0.2)]"
             >
-              <Sparkles className="w-4 h-4 text-accent" />
-              <span>AI-Powered Avatar Generation</span>
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+              </span>
+              <span className="text-sm font-medium text-white/90 tracking-wide">AI-Powered Avatar Generation v2.0</span>
             </motion.div>
           </motion.div>
 
-          {/* Hero Headline */}
-          <motion.div variants={itemVariants} className="mb-6 lg:mb-10">
-            <h1 className="text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-serif font-bold tracking-tighter text-white leading-[1.1] lg:leading-[1.05] mb-4 lg:mb-8">
-              Transform Your Selfie{" "}
-              <span className="relative inline-block">
-                <motion.span
-                  animate={{
-                    backgroundPosition: ["0% center", "100% center"],
-                  }}
-                  transition={{
-                    duration: 3,
-                    repeat: Infinity,
-                    repeatType: "reverse",
-                  }}
-                  className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-cyan-400 bg-[length:200%_auto]"
-                >
-                  Into Art
-                </motion.span>
-                <motion.span
-                  initial={{ width: 0 }}
-                  animate={{ width: "100%" }}
-                  transition={{ delay: 1, duration: 1 }}
-                  className="absolute -bottom-2 lg:-bottom-4 left-0 h-1 lg:h-2 bg-gradient-to-r from-indigo-400 to-cyan-400"
-                />
-              </span>
+          {/* Hero Headline - More bespoke typography */}
+          <motion.div variants={itemVariants} className="mb-8 lg:mb-12 relative">
+             {/* Decorative elements behind text */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-gradient-to-r from-indigo-500/20 via-purple-500/20 to-cyan-500/20 blur-[80px] -z-10 rounded-full" />
+            
+            <h1 className="text-6xl md:text-8xl lg:text-[7rem] xl:text-[8rem] font-bold tracking-tighter text-white leading-[0.95] md:leading-[0.9]">
+              <span className="block text-white/40 font-serif italic text-4xl md:text-6xl lg:text-7xl mb-2 font-light tracking-normal">Redefine yourself</span>
+              <span className="block bg-clip-text text-transparent bg-gradient-to-b from-white via-white to-white/50">Transform</span>
+              <div className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8">
+                 <span>Reality</span>
+                 <motion.span 
+                    className="relative inline-flex items-center justify-center w-[1.5em] h-[0.6em] md:h-[0.8em] rounded-full overflow-hidden border border-white/20 glass-panel mx-2"
+                    whileHover={{ width: "2.5em" }}
+                    transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                 >
+                    <motion.span 
+                      className="absolute inset-0 bg-gradient-to-r from-primary via-purple-500 to-pink-500 opacity-80"
+                      animate={{ backgroundPosition: ["0% 50%", "100% 50%"] }}
+                      transition={{ duration: 3, repeat: Infinity, repeatType: "mirror" }}
+                    />
+                    <span className="relative text-2xl md:text-4xl font-sans text-white font-bold tracking-widest z-10">AI</span>
+                 </motion.span>
+                 <span className="font-serif italic font-light text-primary">Into Art</span>
+              </div>
             </h1>
           </motion.div>
 
           {/* Subheading */}
           <motion.p
             variants={itemVariants}
-            className="text-lg md:text-xl lg:text-2xl text-gray-400 max-w-2xl lg:max-w-3xl mx-auto mb-12 lg:mb-16 leading-relaxed font-light"
+            className="text-lg md:text-xl text-white/60 max-w-2xl mx-auto mb-12 leading-relaxed font-light tracking-wide"
           >
-            Create studio-quality avatars in seconds.
-            From Cyberpunk neon to Renaissance elegance, express your digital identity through next-generation AI portraiture.
+            Create studio-quality avatars in seconds. From <span className="text-white font-medium border-b border-primary/50">Cyberpunk neon</span> to <span className="text-white font-medium border-b border-pink-500/50">Renaissance elegance</span>, express your digital identity through next-generation AI portraiture.
           </motion.p>
 
-          {/* CTA Buttons */}
-          <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4 w-full max-w-md mx-auto mb-16">
+          {/* CTA Buttons - Magnetic Effect */}
+          <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-6 justify-center items-center w-full max-w-lg mx-auto mb-20">
             <motion.div
-              className="flex-1"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
+              className="w-full sm:w-auto"
             >
               <Button
                 size="lg"
-                className="w-full h-14 px-8 text-base bg-white text-black hover:bg-gray-100 rounded-full font-semibold shadow-[0_0_40px_rgba(255,255,255,0.1)] hover:shadow-[0_0_60px_rgba(255,255,255,0.2)] transition-all duration-300"
+                className="w-full sm:w-auto min-w-[200px] h-14 px-8 text-base bg-white text-black hover:bg-white/90 rounded-full font-bold shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:shadow-[0_0_40px_rgba(255,255,255,0.5)] transition-all duration-300"
               >
-                Generate Your Avatar
-                <ArrowRight className="ml-2 w-5 h-5" />
+                Generate Avatar
+                <Sparkles className="ml-2 w-5 h-5 text-purple-600" />
               </Button>
             </motion.div>
+            
             <motion.div
-              className="flex-1"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
+              className="w-full sm:w-auto"
             >
               <Button
                 variant="outline"
                 size="lg"
-                className="w-full h-14 px-8 text-base border-white/20 text-white hover:bg-white/5 hover:text-white rounded-full backdrop-blur-sm transition-all duration-300 font-semibold"
+                className="w-full sm:w-auto min-w-[200px] h-14 px-8 text-base border-white/10 bg-white/5 backdrop-blur-md text-white hover:bg-white/10 hover:border-white/30 rounded-full transition-all duration-300 font-medium group"
               >
-                Explore Styles
-                <ArrowRight className="ml-2 w-5 h-5" />
+                <div className="mr-3 flex items-center justify-center w-8 h-8 rounded-full bg-white/10 group-hover:bg-white/20 transition-colors">
+                  <Play className="w-3 h-3 fill-white" />
+                </div>
+                Watch Demo
               </Button>
             </motion.div>
           </motion.div>
 
-          {/* Trust signals */}
+          {/* Trust signals - Glass card style */}
           <motion.div
             variants={itemVariants}
-            className="flex flex-col sm:flex-row justify-center gap-8 text-center sm:text-left text-sm text-gray-400"
+            className="grid grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-4xl mx-auto"
           >
-            <div>
-              <p className="font-semibold text-white text-lg">10K+</p>
-              <p>Avatars Created</p>
-            </div>
-            <div>
-              <p className="font-semibold text-white text-lg">&lt; 2s</p>
-              <p>Lightning-Fast Generation</p>
-            </div>
-            <div>
-              <p className="font-semibold text-white text-lg">100%</p>
-              <p>Private & Secure</p>
-            </div>
+            {[
+              { label: "Avatars Created", value: "10K+" },
+              { label: "Generation Time", value: "< 2s" },
+              { label: "Art Styles", value: "50+" },
+              { label: "Privacy", value: "Secure" },
+            ].map((stat, i) => (
+              <motion.div 
+                key={i}
+                whileHover={{ y: -5 }}
+                className="glass-card p-4 rounded-2xl text-center flex flex-col items-center justify-center border-t border-l border-white/10 border-b-0 border-r-0 bg-gradient-to-br from-white/5 to-transparent"
+              >
+                <p className="font-bold text-white text-2xl mb-1">{stat.value}</p>
+                <p className="text-xs uppercase tracking-widest text-white/40 font-medium">{stat.label}</p>
+              </motion.div>
+            ))}
           </motion.div>
         </motion.div>
       </div>
 
-      {/* Scroll indicator with animation */}
+      {/* Scroll indicator */}
       <motion.div
+        style={{ opacity }}
         animate={{ y: [0, 10, 0] }}
-        transition={{ duration: 2, repeat: Infinity }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 cursor-pointer"
+        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 cursor-pointer pointer-events-none"
       >
-        <span className="text-xs uppercase tracking-widest text-white/40 font-medium">
-          Scroll to explore
+        <div className="w-[1px] h-12 bg-gradient-to-b from-transparent via-white/50 to-transparent" />
+        <span className="text-[10px] uppercase tracking-[0.3em] text-white/40 font-medium mt-2">
+          Scroll
         </span>
-        <motion.div
-          animate={{ opacity: [0.3, 1, 0.3] }}
-          transition={{ duration: 2, repeat: Infinity }}
-        >
-          <ChevronDown className="w-5 h-5 text-white/40" />
-        </motion.div>
       </motion.div>
     </section>
   );

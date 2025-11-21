@@ -1,11 +1,17 @@
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 
 export function AmbientBackground() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const { scrollYProgress } = useScroll();
+  
+  const y1 = useTransform(scrollYProgress, [0, 1], [0, -200]);
+  const y2 = useTransform(scrollYProgress, [0, 1], [0, -400]);
+  const rotate = useTransform(scrollYProgress, [0, 1], [0, 45]);
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
+      // Smooth dampening for mouse movement
       setMousePosition({ x: e.clientX, y: e.clientY });
     };
 
@@ -14,51 +20,69 @@ export function AmbientBackground() {
   }, []);
 
   return (
-    <div className="fixed inset-0 pointer-events-none overflow-hidden">
-      {/* Animated gradient orbs that follow cursor */}
+    <div className="fixed inset-0 pointer-events-none overflow-hidden bg-black">
+      {/* Deep space gradient base */}
+      <div className="absolute inset-0 bg-gradient-to-b from-indigo-950/20 via-black to-black" />
+
+      {/* Animated gradient orbs that follow cursor with lag/physics feel */}
       <motion.div
         animate={{
           x: mousePosition.x * 0.05,
           y: mousePosition.y * 0.05,
         }}
-        transition={{ type: "spring", damping: 30, stiffness: 100 }}
-        className="absolute top-20 left-1/4 w-96 h-96 bg-gradient-to-br from-indigo-600/30 to-purple-600/20 rounded-full blur-[120px]"
+        style={{ y: y1, rotate }}
+        transition={{ type: "spring", damping: 50, stiffness: 50, mass: 2 }}
+        className="absolute top-[-10%] left-[-10%] w-[800px] h-[800px] bg-gradient-to-r from-purple-800/30 to-blue-900/30 rounded-full blur-[150px] mix-blend-screen"
       />
       
       <motion.div
         animate={{
-          x: mousePosition.x * -0.03,
-          y: mousePosition.y * -0.03,
+          x: mousePosition.x * -0.08,
+          y: mousePosition.y * -0.08,
         }}
-        transition={{ type: "spring", damping: 30, stiffness: 100 }}
-        className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-gradient-to-br from-cyan-500/20 to-blue-500/10 rounded-full blur-[120px]"
+        style={{ y: y2, rotate: useTransform(scrollYProgress, [0, 1], [0, -45]) }}
+        transition={{ type: "spring", damping: 40, stiffness: 40, mass: 1.5 }}
+        className="absolute bottom-[-20%] right-[-10%] w-[1000px] h-[1000px] bg-gradient-to-l from-fuchsia-900/20 to-cyan-900/20 rounded-full blur-[180px] mix-blend-screen"
       />
 
-      {/* Floating particles */}
-      {Array.from({ length: 20 }).map((_, i) => (
+      {/* Floating particles - Fireflies effect */}
+      {Array.from({ length: 30 }).map((_, i) => (
         <motion.div
           key={i}
           initial={{
-            opacity: 0.3,
+            opacity: 0,
+            scale: 0,
             x: Math.random() * window.innerWidth,
             y: Math.random() * window.innerHeight,
           }}
           animate={{
-            opacity: [0.1, 0.5, 0.1],
+            opacity: [0, 0.8, 0],
+            scale: [0, 1.5, 0],
             x: Math.random() * window.innerWidth,
             y: Math.random() * window.innerHeight,
           }}
           transition={{
-            duration: 8 + Math.random() * 4,
+            duration: 5 + Math.random() * 10,
             repeat: Infinity,
             ease: "easeInOut",
+            delay: Math.random() * 5,
           }}
-          className="absolute w-1 h-1 bg-white rounded-full"
+          className="absolute w-1 h-1 bg-white rounded-full shadow-[0_0_10px_rgba(255,255,255,0.8)]"
         />
       ))}
 
-      {/* Animated grid pattern */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.02)_1px,transparent_1px)] bg-[size:100px_100px] opacity-30" />
+      {/* Animated grid pattern with perspective */}
+      <div 
+        className="absolute inset-0 opacity-[0.03]"
+        style={{
+          backgroundImage: `linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)`,
+          backgroundSize: '60px 60px',
+          maskImage: 'radial-gradient(circle at center, black, transparent 80%)'
+        }} 
+      />
+      
+      {/* Noise overlay for cinematic texture */}
+      <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.07] mix-blend-overlay pointer-events-none" />
     </div>
   );
 }
