@@ -82,8 +82,8 @@ export function HeroEnhanced() {
           </motion.div>
 
           {/* Hero Headline */}
-          <motion.div variants={itemVariants} className="mb-6">
-            <h1 className="text-6xl md:text-7xl lg:text-8xl font-serif font-bold tracking-tighter text-white leading-[1.1] mb-4">
+          <motion.div variants={itemVariants} className="mb-6 lg:mb-10">
+            <h1 className="text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-serif font-bold tracking-tighter text-white leading-[1.1] lg:leading-[1.05] mb-4 lg:mb-8">
               Transform Your Selfie{" "}
               <span className="relative inline-block">
                 <motion.span
@@ -103,7 +103,7 @@ export function HeroEnhanced() {
                   initial={{ width: 0 }}
                   animate={{ width: "100%" }}
                   transition={{ delay: 1, duration: 1 }}
-                  className="absolute -bottom-2 left-0 h-1 bg-gradient-to-r from-indigo-400 to-cyan-400"
+                  className="absolute -bottom-2 lg:-bottom-4 left-0 h-1 lg:h-2 bg-gradient-to-r from-indigo-400 to-cyan-400"
                 />
               </span>
             </h1>
@@ -112,7 +112,7 @@ export function HeroEnhanced() {
           {/* Subheading */}
           <motion.p
             variants={itemVariants}
-            className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-12 leading-relaxed font-light"
+            className="text-lg md:text-xl lg:text-2xl text-gray-400 max-w-2xl lg:max-w-3xl mx-auto mb-12 lg:mb-16 leading-relaxed font-light"
           >
             Create studio-quality avatars in seconds.
             From Cyberpunk neon to Renaissance elegance, express your digital identity through next-generation AI portraiture.

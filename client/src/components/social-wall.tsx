@@ -19,19 +19,19 @@ const avatars = [
 
 export function SocialWall() {
   return (
-    <section className="py-32 bg-zinc-950 relative overflow-hidden">
-      <div className="container px-4 md:px-6">
-        <div className="text-center max-w-2xl mx-auto mb-20">
+    <section className="py-32 lg:py-48 bg-zinc-950 relative overflow-hidden">
+      <div className="container px-4 md:px-6 lg:px-8 max-w-[1600px] mx-auto">
+        <div className="text-center max-w-3xl mx-auto mb-20 lg:mb-32">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="text-5xl md:text-6xl font-serif font-bold text-white mb-6">
+            <h2 className="text-5xl md:text-6xl lg:text-7xl font-serif font-bold text-white mb-6 lg:mb-8">
               Created By People Like You
             </h2>
-            <p className="text-lg text-gray-400">
+            <p className="text-lg lg:text-xl text-gray-400">
               Thousands have already reinvented their digital identity. <br />
               Here are a few of the latest transformations:
             </p>
@@ -39,7 +39,7 @@ export function SocialWall() {
         </div>
 
         {/* Masonry Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-4 lg:gap-6">
           {avatars.map((avatar, index) => (
             <motion.div
               key={`${avatar.id}-${index}`}

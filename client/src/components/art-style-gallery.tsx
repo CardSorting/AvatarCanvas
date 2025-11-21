@@ -98,29 +98,29 @@ export function ArtStyleGallery() {
   const [hoveredId, setHoveredId] = useState<number | null>(null);
 
   return (
-    <section className="py-24 bg-black relative overflow-hidden">
+    <section className="py-24 lg:py-40 bg-black relative overflow-hidden">
       {/* Subtle gradient background */}
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-indigo-950/5 to-transparent pointer-events-none" />
       
-      <div className="container px-4 md:px-6 relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-16">
+      <div className="container px-4 md:px-6 lg:px-8 max-w-[1600px] mx-auto relative z-10">
+        <div className="text-center max-w-4xl mx-auto mb-16 lg:mb-24">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="text-5xl md:text-6xl font-serif font-bold text-white mb-6">
+            <h2 className="text-5xl md:text-6xl lg:text-7xl font-serif font-bold text-white mb-6 lg:mb-8">
               Find Your Style
             </h2>
-            <p className="text-lg text-gray-400 leading-relaxed">
+            <p className="text-lg lg:text-xl text-gray-400 leading-relaxed max-w-2xl mx-auto">
               A curated library of distinctive art directions— <br className="hidden sm:block" />
               <span className="text-white font-semibold">each crafted to help you express your vibe, your identity, your aesthetic.</span>
             </p>
           </motion.div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-6 lg:gap-8">
           {styles.map((style, index) => (
             <motion.div
               key={style.id}
