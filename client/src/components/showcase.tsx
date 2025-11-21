@@ -26,78 +26,79 @@ export function Showcase() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   return (
-    <section className="py-32 bg-black relative overflow-hidden">
+    <section className="py-24 lg:py-40 bg-black relative overflow-hidden">
       {/* Subtle background gradient */}
       <div className="absolute inset-0 bg-gradient-to-b from-indigo-950/5 via-transparent to-transparent pointer-events-none" />
       
-      <div className="container px-4 md:px-6 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-          {/* Left: Text Content */}
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-          >
-            <h2 className="text-5xl md:text-6xl font-serif font-bold text-white mb-6 leading-tight">
-              See the <br />
-              Difference
-            </h2>
-            <p className="text-lg text-gray-400 mb-12 leading-relaxed font-light">
-              Our AI reconstructs your portrait with precision + artistry, blending your real features with the visual language of each style.
-            </p>
-            
-            {/* Feature Points */}
-            <div className="space-y-5">
-              {features.map((feature, i) => {
-                const Icon = feature.icon;
-                return (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.15, duration: 0.6 }}
-                    onHoverStart={() => setHoveredIndex(i)}
-                    onHoverEnd={() => setHoveredIndex(null)}
-                    className="group flex gap-5 p-4 rounded-xl border border-white/5 hover:border-white/20 bg-gradient-to-r from-white/[0.01] to-white/[0.02] hover:from-white/[0.05] hover:to-white/[0.02] transition-all duration-300 cursor-pointer"
-                  >
-                    {/* Number Badge */}
-                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500/30 to-cyan-500/20 border border-indigo-400/30 flex items-center justify-center shrink-0 font-mono text-sm font-bold text-indigo-300 group-hover:from-indigo-500/50 group-hover:to-cyan-500/30 transition-all duration-300">
-                      {String(i + 1).padStart(2, '0')}
-                    </div>
-                    
-                    {/* Content */}
-                    <div className="flex-1">
-                      <div className="flex items-center gap-2 mb-2">
-                        <Icon className="w-4 h-4 text-indigo-400 group-hover:text-indigo-300 transition-colors" />
-                        <h4 className="text-white font-bold text-base group-hover:text-indigo-100 transition-colors">{feature.title}</h4>
-                      </div>
-                      <p className="text-gray-500 text-sm leading-relaxed group-hover:text-gray-400 transition-colors">{feature.desc}</p>
-                    </div>
-
-                    {/* Hover Indicator */}
+      <div className="px-4 md:px-6 lg:px-8 relative z-10">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.3fr] gap-8 lg:gap-24 2xl:gap-32 items-center">
+            {/* Left: Text Content */}
+            <motion.div
+              initial={{ opacity: 0, x: -40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+            >
+              <h2 className="text-5xl md:text-6xl lg:text-7xl font-serif font-bold text-white mb-8 lg:mb-10 leading-tight">
+                See the <br />
+                Difference
+              </h2>
+              <p className="text-lg lg:text-xl text-gray-400 mb-12 lg:mb-16 leading-relaxed font-light max-w-xl">
+                Our AI reconstructs your portrait with precision + artistry, blending your real features with the visual language of each style.
+              </p>
+              
+              {/* Feature Points */}
+              <div className="space-y-5 lg:space-y-6">
+                {features.map((feature, i) => {
+                  const Icon = feature.icon;
+                  return (
                     <motion.div
-                      animate={{ opacity: hoveredIndex === i ? 1 : 0, x: hoveredIndex === i ? 0 : -10 }}
-                      className="flex items-center justify-center shrink-0"
+                      key={i}
+                      initial={{ opacity: 0, x: -20 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: i * 0.15, duration: 0.6 }}
+                      onHoverStart={() => setHoveredIndex(i)}
+                      onHoverEnd={() => setHoveredIndex(null)}
+                      className="group flex gap-5 lg:gap-6 p-5 lg:p-6 rounded-2xl border border-white/5 hover:border-white/20 bg-gradient-to-r from-white/[0.01] to-white/[0.02] hover:from-white/[0.05] hover:to-white/[0.02] transition-all duration-300 cursor-pointer"
                     >
-                      <ArrowRightLeft className="w-4 h-4 text-indigo-400" />
-                    </motion.div>
-                  </motion.div>
-                );
-              })}
-            </div>
-          </motion.div>
+                      {/* Number Badge */}
+                      <div className="w-12 h-12 lg:w-14 lg:h-14 rounded-full bg-gradient-to-br from-indigo-500/30 to-cyan-500/20 border border-indigo-400/30 flex items-center justify-center shrink-0 font-mono text-base lg:text-lg font-bold text-indigo-300 group-hover:from-indigo-500/50 group-hover:to-cyan-500/30 transition-all duration-300">
+                        {String(i + 1).padStart(2, '0')}
+                      </div>
+                      
+                      {/* Content */}
+                      <div className="flex-1">
+                        <div className="flex items-center gap-2 lg:gap-3 mb-2">
+                          <Icon className="w-5 h-5 lg:w-6 lg:h-6 text-indigo-400 group-hover:text-indigo-300 transition-colors shrink-0" />
+                          <h4 className="text-white font-bold text-lg lg:text-xl group-hover:text-indigo-100 transition-colors">{feature.title}</h4>
+                        </div>
+                        <p className="text-gray-500 text-base lg:text-lg leading-relaxed group-hover:text-gray-400 transition-colors">{feature.desc}</p>
+                      </div>
 
-          {/* Right: Before/After Slider */}
-          <motion.div
-            initial={{ opacity: 0, x: 40, scale: 0.95 }}
-            whileInView={{ opacity: 1, x: 0, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="relative"
-          >
-            <div className="relative h-[600px] rounded-3xl overflow-hidden border border-white/10 select-none group shadow-[0_20px_60px_rgba(0,0,0,0.5)] hover:shadow-[0_30px_80px_rgba(99,102,241,0.1)] transition-all duration-500">
+                      {/* Hover Indicator */}
+                      <motion.div
+                        animate={{ opacity: hoveredIndex === i ? 1 : 0, x: hoveredIndex === i ? 0 : -10 }}
+                        className="flex items-center justify-center shrink-0"
+                      >
+                        <ArrowRightLeft className="w-5 h-5 text-indigo-400" />
+                      </motion.div>
+                    </motion.div>
+                  );
+                })}
+              </div>
+            </motion.div>
+
+            {/* Right: Before/After Slider */}
+            <motion.div
+              initial={{ opacity: 0, x: 40, scale: 0.95 }}
+              whileInView={{ opacity: 1, x: 0, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+              className="relative"
+            >
+              <div className="relative h-[500px] md:h-[650px] lg:h-[700px] 2xl:h-[800px] rounded-3xl lg:rounded-4xl overflow-hidden border border-white/10 select-none group shadow-[0_20px_60px_rgba(0,0,0,0.5)] hover:shadow-[0_30px_80px_rgba(99,102,241,0.1)] transition-all duration-500">
               {/* Background Image (Original) - Grayscale */}
               <img
                 src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&auto=format&fit=crop&q=60"
@@ -185,6 +186,7 @@ export function Showcase() {
           </motion.div>
         </div>
       </div>
+    </div>
     </section>
   );
 }
