@@ -1,7 +1,8 @@
 import { Hero } from "@/components/hero";
 import { ArtStyleGallery } from "@/components/art-style-gallery";
-import { UploadDemo } from "@/components/upload-demo";
 import { Showcase } from "@/components/showcase";
+import { Features } from "@/components/features";
+import { SocialWall } from "@/components/social-wall";
 import { motion } from "framer-motion";
 
 export default function Home() {
@@ -17,7 +18,7 @@ export default function Home() {
             <a href="#" className="text-sm font-medium hover:text-accent transition-colors">Features</a>
             <a href="#" className="text-sm font-medium hover:text-accent transition-colors">Styles</a>
             <a href="#" className="text-sm font-medium hover:text-accent transition-colors">Showcase</a>
-            <a href="#" className="text-sm font-medium hover:text-accent transition-colors">Pricing</a>
+            <a href="#" className="text-sm font-medium hover:text-accent transition-colors">Community</a>
           </div>
           <div className="pointer-events-auto">
             <button className="px-6 py-2 bg-white text-black text-sm font-medium rounded-full hover:bg-gray-200 transition-colors">
@@ -31,7 +32,8 @@ export default function Home() {
         <Hero />
         <ArtStyleGallery />
         <Showcase />
-        <UploadDemo />
+        <Features />
+        <SocialWall />
       </main>
 
       {/* Footer */}
