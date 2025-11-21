@@ -1,11 +1,8 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useOnboarding } from "@/context/onboarding-context";
 
 export function FinalCTA() {
-  const { openOnboarding } = useOnboarding();
-  
   return (
     <section className="py-32 bg-black relative overflow-hidden flex items-center justify-center">
       {/* Animated background gradient */}
@@ -41,7 +38,6 @@ export function FinalCTA() {
             className="inline-block"
           >
             <Button 
-              onClick={openOnboarding}
               size="lg" 
               className="h-16 px-10 text-lg bg-white text-black hover:bg-gray-100 rounded-full font-semibold shadow-[0_0_40px_rgba(255,255,255,0.15)] hover:shadow-[0_0_60px_rgba(255,255,255,0.25)] transition-all duration-300 group"
             >
