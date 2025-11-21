@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Sparkles, ChevronDown } from "lucide-react";
 import heroBg from "@assets/generated_images/abstract_digital_art_transformation_background.png";
+import { useOnboarding } from "@/context/onboarding-context";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -26,6 +27,8 @@ const itemVariants = {
 };
 
 export function HeroEnhanced() {
+  const { openOnboarding } = useOnboarding();
+
   return (
     <section className="relative h-screen w-full overflow-hidden flex items-center justify-center bg-black">
       {/* Animated background with parallax */}
