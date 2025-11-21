@@ -126,6 +126,7 @@ export function HeroEnhanced() {
               whileTap={{ scale: 0.95 }}
             >
               <Button
+                onClick={openOnboarding}
                 size="lg"
                 className="w-full h-14 px-8 text-base bg-white text-black hover:bg-gray-100 rounded-full font-semibold shadow-[0_0_40px_rgba(255,255,255,0.1)] hover:shadow-[0_0_60px_rgba(255,255,255,0.2)] transition-all duration-300"
               >
